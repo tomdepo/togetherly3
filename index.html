@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Togetherly - Making Volunteering Simple  &amp; Trusted </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span class="hamburger"></span>
+            <span class="hamburger"></span>
+            <span class="hamburger"></span>
+        </button>
+        <div class="navbar-title">TOGETHERLY</div>
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="#" data-page="home" class="menu-item active">Home</a>
+            <a href="#" data-page="volunteer" class="menu-item">Volunteer</a>
+            <a href="#" data-page="NGO" class="menu-item">NGO</a>
+            <a href="#" data-page="donations" class="menu-item">Donations</a>
+            <a href="#" data-page="gallery" class="menu-item">Gallery</a>
+            <a href="#" data-page="contact" class="menu-item">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1 class="hero-title">Let's make volunteering simple, trusted, and real.</h1>
+            <p class="hero-subtitle">Discover opportunities with verified NGOs that match your passions — and make an impact that matters.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" data-navigate="volunteer">I'm a Volunteer</button>
+                <button class="btn btn-secondary" data-navigate="NGO">I'm an NGO</button>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h2 class="section-title">What you can do</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🔍</div>
+                    <h3 class="card-title">Explore verified NGOs</h3>
+                    <p class="card-description">Find trusted organizations near you, each one manually verified for safety and authenticity</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👤</div>
+                    <h3 class="card-title">Create your volunteer profile</h3>
+                    <p class="card-description">Tell us your interests, location, and availability to get tailored opportunities</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✨</div>
+                    <h3 class="card-title">Apply and connect easily</h3>
+                    <p class="card-description">Apply in one click and get connected directly to NGO coordinators — no middle steps</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-container section-action">
+            <h2 class="section-title">In action</h2>
+            <p class="section-description">Join thousands of volunteers making a difference in their communities. Whether you have a few hours a week or want to commit to a lNGO-term project, there's a place for you.</p>
+            <div class="action-stats">
+                <div class="stat">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Verified NGOs</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Active Volunteers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteer Page -->
+    <section id="volunteer" class="page">
+        <div class="page-header">
+            <h1 class="page-title">Find Your Perfect Volunteer Match</h1>
+            <p class="page-subtitle">Answer a few questions to discover opportunities that align with your passions and availability</p>
+        </div>
+
+        <!-- Questionnaire -->
+        <div id="questionnaireSection" class="questionnaire-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <div class="question-counter" id="questionCounter">Question 1 of 7</div>
+            
+            <div id="questionContainer" class="question-box"></div>
+            
+            <div class="question-nav">
+                <button class="btn btn-secondary" id="prevBtn" style="visibility: hidden;">Previous</button>
+                <button class="btn btn-primary" id="nextBtn">Next</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-container" style="display: none;">
+            <h2 class="results-title">Your Volunteer Match</h2>
+            <div id="matchResult" class="match-result"></div>
+            
+            <h3 class="form-section-title">Complete Your Profile</h3>
+            <form id="volunteerForm" class="volunteer-form">
+                <div class="form-group">
+                    <label class="form-label" for="volunteerName">Full Name *</label>
+                    <input type="text" id="volunteerName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="volunteerEmail">Email Address *</label>
+                    <input type="email" id="volunteerEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="volunteerLocation">Location (City, State) *</label>
+                    <input type="text" id="volunteerLocation" class="form-control" placeholder="e.g., New York, NY" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width">Find Opportunities</button>
+            </form>
+        </div>
+
+        <!-- Opportunities Section -->
+        <div id="opportunitiesSection" class="opportunities-container" style="display: none;">
+            <h2 class="results-title">Volunteer Opportunities Near You</h2>
+            <p class="results-subtitle">Sorted by distance from your location</p>
+            <div id="opportunitiesList" class="opportunities-list"></div>
+        </div>
+    </section>
+
+    <!-- NGO Page -->
+    <section id="NGO" class="page">
+        <div class="page-header">
+            <h1 class="page-title">Join Our Network of Verified NGOs</h1>
+        </div>
+        
+        <div class="NGO-container">
+            <div class="NGO-message">
+                <div class="message-icon">🤝</div>
+                <h2>Partner With Us</h2>
+                <p>If you are an NGO and would like to appear on this website, please contact us at:</p>
+                <a href="mailto:yourNGO2025@gmail.com" class="contact-email">yourNGO2025@gmail.com</a>
+            </div>
+
+            <div class="NGO-form-container">
+                <h3 class="form-section-title">NGO Registration Form</h3>
+                <p class="form-description">Fill out this form and we'll get back to you within 48 hours</p>
+                
+                <form id="NGOForm" class="NGO-form">
+                    <div class="form-group">
+                        <label class="form-label" for="NGOName">Organization Name *</label>
+                        <input type="text" id="NGOName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="NGOEmail">Email Address *</label>
+                        <input type="email" id="NGOEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="NGOPhone">Phone Number *</label>
+                        <input type="tel" id="NGOPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="NGOAddress">Address *</label>
+                        <input type="text" id="NGOAddress" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="NGOWebsite">Website</label>
+                        <input type="url" id="NGOWebsite" class="form-control" placeholder="https://">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="NGOCause">Cause/Focus Area *</label>
+                        <select id="NGOCause" class="form-control" required>
+                            <option value="">Select a cause</option>
+                            <option value="social">Social Services</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="environment">Environment</option>
+                            <option value="animal">Animal Welfare</option>
+                            <option value="education">Education</option>
+                            <option value="culture">Culture &amp; Arts</option>
+                            <option value="construction">Community Building</option>
+                            <option value="sports">Sports &amp; Events</option>
+                            <option value="rights">Human Rights</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donations Page -->
+    <section id="donations" class="page">
+        <div class="page-header">
+            <h1 class="page-title">Donations</h1>
+            <p class="page-subtitle">Support NGOs and make a real difference</p>
+        </div>
+        
+        <div class="donations-container">
+            <div class="donation-card">
+                <h3 class="donation-org-name">Inclusive Human Rights Organization</h3>
+                <div class="donation-progress">
+                    <div class="donation-amounts">
+                        <span class="amount-raised">$975 raised</span>
+                        <span class="amount-goal">of $2000 goal</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 48%;"></div>
+                    </div>
+                </div>
+                <button class="btn btn-donate">Donate</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Page -->
+    <section id="gallery" class="page">
+        <div class="page-header">
+            <h1 class="page-title">Gallery</h1>
+            <p class="page-subtitle">Moments of impact and community in action</p>
+        </div>
+        
+        <div class="carousel-container">
+            <button id="gallery-prev" class="carousel-nav carousel-nav-prev" aria-label="Previous image">
+                <span class="nav-arrow">←</span>
+            </button>
+            
+            <div class="carousel-image-wrapper">
+                <img id="gallery-img" src="gallery/1.jpeg" alt="Gallery Photo 1" class="carousel-image">
+                <div class="image-counter" id="image-counter">1 / 7</div>
+            </div>
+            
+            <button id="gallery-next" class="carousel-nav carousel-nav-next" aria-label="Next image">
+                <span class="nav-arrow">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="page-header">
+            <h1 class="page-title">Get In Touch</h1>
+            <p class="page-subtitle">Have questions? We'd love to hear from you</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="info-item">
+                    <div class="info-icon">📧</div>
+                    <div>
+                        <div class="info-label">Email</div>
+                        <a href="mailto:yourNGO2025@gmail.com" class="info-value">yourNGO2025@gmail.com</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <div class="info-label">Location</div>
+                        <div class="info-value">United States</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label class="form-label" for="contactName">Name *</label>
+                        <input type="text" id="contactName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contactEmail">Email *</label>
+                        <input type="email" id="contactEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contactMessage">Message *</label>
+                        <textarea id="contactMessage" class="form-control" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Togetherly</div>
+            <p class="footer-text">Making volunteering simple, trusted, and real.</p>
+            <p class="footer-copyright">The site is currently only in use in America.</p>
+            <p class="footer-copyright">© 2025 Togetherly. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
